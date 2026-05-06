@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NYC Chronicles — Ankush</title>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Oswald:wght@300;400;600&family=Courier+Prime&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a0a;
+      color: #e8e0d0;
+      font-family: 'Courier Prime', monospace;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      border-bottom: 1px solid #f5c518;
+      background: #0a0a0a;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-family: 'Special Elite', cursive;
+      font-size: 22px;
+      color: #f5c518;
+      letter-spacing: 2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #e8e0d0;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #f5c518; }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 90vh;
+      overflow: hidden;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.45);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero-year {
+      font-family: 'Oswald', sans-serif;
+      font-size: 120px;
+      font-weight: 600;
+      color: rgba(245,197,24,0.08);
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      user-select: none;
+      letter-spacing: -4px;
+    }
+    .hero h1 {
+      font-family: 'Special Elite', cursive;
+      font-size: 64px;
+      color: #f5c518;
+      letter-spacing: 6px;
+      line-height: 1.1;
+      text-shadow: 0 2px 30px rgba(0,0,0,0.8);
+    }
+    .hero p {
+      font-size: 13px;
+      color: #a09880;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-top: 16px;
+    }
+    .hero-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #f5c518;
+    }
+
+    /* SECTION */
+    section {
+      padding: 60px 40px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #f5c518;
+      margin-bottom: 28px;
+    }
+
+    /* PHOTO GRID */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4px;
+    }
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .photo-card:first-child {
+      grid-row: span 2;
+    }
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease, filter 0.4s ease;
+      filter: brightness(0.75);
+      min-height: 200px;
+    }
+    .photo-card:hover img {
+      transform: scale(1.04);
+      filter: brightness(0.9);
+    }
+    .photo-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px 14px 12px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.75));
+      font-size: 10px;
+      color: #a09880;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* STATS */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: #1a1a1a;
+      margin-top: 4px;
+    }
+    .stat {
+      background: #0a0a0a;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 40px;
+      font-weight: 600;
+      color: #f5c518;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      color: #3a3028;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* STORY GRID */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: #1a1a1a;
+    }
+    .story-card {
+      background: #0a0a0a;
+      padding: 32px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .story-card:hover { background: #0f0f0f; }
+    .story-card::after {
+      content: attr(data-num);
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 40px;
+      color: #1a1a1a;
+      font-weight: 600;
+    }
+    .story-tag {
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: #f5c518;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .story-title {
+      font-family: 'Special Elite', cursive;
+      font-size: 20px;
+      color: #e8e0d0;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .story-excerpt {
+      font-size: 12px;
+      color: #4a4030;
+      line-height: 1.8;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 50px 40px 30px;
+      background: #050505;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.2fr;
+      gap: 40px;
+    }
+    .footer-logo {
+      font-family: 'Special Elite', cursive;
+      font-size: 22px;
+      color: #f5c518;
+      margin-bottom: 12px;
+    }
+    .footer-desc {
+      font-size: 11px;
+      color: #2a2018;
+      line-height: 1.9;
+    }
+    .footer-heading {
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: #3a3028;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer-links {
+      list-style: none;
+    }
+    .footer-links li {
+      font-size: 12px;
+      color: #3a3028;
+      line-height: 2.4;
+      letter-spacing: 1px;
+    }
+    .footer-links li:hover { color: #f5c518; cursor: pointer; }
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .contact-icon {
+      color: #f5c518;
+      font-size: 12px;
+      margin-top: 2px;
+      min-width: 14px;
+    }
+    .contact-text {
+      font-size: 11px;
+      color: #5a5040;
+      line-height: 1.6;
+    }
+    .footer-bottom {
+      grid-column: span 3;
+      border-top: 1px solid #1a1a1a;
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .footer-bottom p {
+      font-size: 10px;
+      color: #2a2018;
+      letter-spacing: 2px;
+    }
+    .dot {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      background: #f5c518;
+      border-radius: 50%;
+      margin: 0 8px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">NYC CHRONICLES</div>
+    <ul class="nav-links">
+      <li><a href="#">Archive</a></li>
+      <li><a href="#">Streets</a></li>
+      <li><a href="#">Stories</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <img src="images/taxi3.jpg" alt="NYC Streets"/>
+    <div class="hero-overlay">
+      <div class="hero-year">1973</div>
+      <h1>NEW YORK<br>THROUGH TIME</h1>
+      <p>A visual journey through the streets — 1970s and beyond</p>
+    </div>
+    <div class="hero-line"></div>
+  </div>
+
+  <!-- PHOTO GRID -->
+  <section>
+    <p class="section-label">// Photo Archive</p>
+    <div class="photo-grid">
+      <div class="photo-card">
+        <img src="images/taxi3.jpg" alt="NYC Taxis 5th Ave"/>
+        <div class="photo-caption">5th Ave & 48th St — NYC</div>
+      </div>
+      <div class="photo-card">
+        <img src="images/taxi1.jpg" alt="NYC Yellow Cab"/>
+        <div class="photo-caption">Manhattan Street — Modern NYC</div>
+      </div>
+      <div class="photo-card">
+        <img src="images/taxi4.jpg" alt="NYC Street"/>
+        <div class="photo-caption">5th Avenue — Classic View</div>
+      </div>
+      <div class="photo-card">
+        <img src="images/taxi2.jpg" alt="NYC Cab Moving"/>
+        <div class="photo-caption">NYC Taxi — In Motion</div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat"><span class="stat-num">847</span><span class="stat-label">Photos</span></div>
+      <div class="stat"><span class="stat-num">1970s</span><span class="stat-label">Era</span></div>
+      <div class="stat"><span class="stat-num">32</span><span class="stat-label">Stories</span></div>
+      <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Memories</span></div>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section>
+    <p class="section-label">// Latest Stories</p>
+    <div class="story-grid">
+      <div class="story-card" data-num="01">
+        <p class="story-tag">Streets</p>
+        <h3 class="story-title">Yellow Cabs of 5th Avenue</h3>
+        <p class="story-excerpt">The iconic yellow medallion taxis that defined Manhattan's streets — gritty, loud, and alive.</p>
+      </div>
+      <div class="story-card" data-num="02">
+        <p class="story-tag">Landmarks</p>
+        <h3 class="story-title">Rockefeller Center: Then & Now</h3>
+        <p class="story-excerpt">From the golden Prometheus to the ice rink — how the heart of Midtown Manhattan changed over five decades.</p>
+      </div>
+      <div class="story-card" data-num="03">
+        <p class="story-tag">History</p>
+        <h3 class="story-title">St. Patrick's Cathedral</h3>
+        <p class="story-excerpt">Standing tall on 5th Avenue, this Gothic masterpiece witnessed a century of New York's most defining moments.</p>
+      </div>
+      <div class="story-card" data-num="04">
+        <p class="story-tag">People</p>
+        <h3 class="story-title">The People of Old New York</h3>
+        <p class="story-excerpt">Portraits of everyday New Yorkers — vendors, workers, dreamers — who made the city pulse with life.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <p class="footer-logo">NYC CHRONICLES</p>
+      <p class="footer-desc">A photographic archive of New York City —<br>every corner tells a story,<br>every frame holds a memory.</p>
+    </div>
+    <div>
+      <p class="footer-heading">Navigation</p>
+      <ul class="footer-links">
+        <li>Archive</li>
+        <li>Streets</li>
+        <li>Stories</li>
+        <li>About</li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Contact</p>
+      <div class="contact-row">
+        <span class="contact-icon">📍</span>
+        <span class="contact-text">350 Fifth Avenue, Suite 7800<br>New York, NY 10118, USA</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-icon">📧</span>
+        <span class="contact-text">ankusharya666@gmail.com</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-icon">👤</span>
+        <span class="contact-text">Ankush</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-icon">🕐</span>
+        <span class="contact-text">Mon–Fri: 9AM – 6PM EST</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NYC CHRONICLES <span class="dot"></span> ANKUSH</p>
+      <p style="color:#f5c518; letter-spacing:3px;">NEW YORK CITY</p>
+    </div>
+  </footer>
+
+</body>
+</html>
